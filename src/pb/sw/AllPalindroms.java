@@ -55,7 +55,9 @@ public class AllPalindroms {
         for(int i = 0; i < 2*n -1; i++) {
             int l = i / 2;
             int r = l + i % 2;
+            System.out.println("************ l=" + l + ", r=" + r + ", i=" + i + "############");
             while(l >= 0 && r < n) {
+                System.out.println("l=" + l + ", r=" + r + ", substring=" + s.substring(l, r + 1));
                 palindromes.add(s.substring(l, r + 1));
                 l--;
                 r++;

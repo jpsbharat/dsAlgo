@@ -40,7 +40,6 @@ public class Pipeline<T> {
         Sinks.Sink sink = terminalSink;
         for (Stages.Stage<?, ?> stage = this.previousStage; stage != null && stage.getPreviousStage() != null; stage = stage.getPreviousStage()) {
             sink = stage.process(sink);
-
         }
 
         sink.begin(-1);

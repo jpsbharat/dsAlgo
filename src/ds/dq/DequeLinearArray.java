@@ -46,7 +46,6 @@ public class DequeLinearArray<T> {
         this.elems[this.tail] = t;
         this.tail++;
         this.size++;
-
     }
 
     public T pop() {

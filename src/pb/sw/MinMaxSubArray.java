@@ -104,6 +104,24 @@ public class MinMaxSubArray {
     public static int findLongestSubstringWithoutRepeatingCharacters(String a) {
         int result = 0;
         int l = 0;
+        Set<Character> windowChars = new HashSet<>();
+        for (int r = 0; r < a.length(); r++) {
+            char c = a.charAt(r);
+            // Shrink the window from the left until the duplicate is removed
+            while (windowChars.contains(c)) {
+                windowChars.remove(a.charAt(l));
+                l++;
+            }
+            // Add the current character and update the max length
+            windowChars.add(c);
+            result = Math.max(result, r - l + 1);
+        }
+        return result;
+    }
+
+    public static int findLongestSubstringWithoutRepeatingCharactersOptimized(String a) {
+        int result = 0;
+        int l = 0;
         Map<Character, Integer> imap = new HashMap<>();
         for (int r = 0; r < a.length(); r++) {
             Character c = a.charAt(r);
