@@ -25,14 +25,14 @@ public class PermIterativeCumRecursive {
     }
 
     public static <T> List<List<T>> permutationWithRepetition(List<T> elements, int k) {
-        List<List<T>> result = new java.util.ArrayList<>();
+        List<List<T>> result = new ArrayList<>();
         permutationWithRepetition(elements, new ArrayList<>(), k, result);
         return result;
     }
 
     private static <T> void permutationWithRepetition(List<T> elements, List<T> current, int k, List<List<T>> result) {
         if (current.size() == k) {
-            result.add(new java.util.ArrayList<>(current));
+            result.add(new ArrayList<>(current));
             return;
         }
 

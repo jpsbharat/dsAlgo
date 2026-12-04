@@ -72,7 +72,7 @@ public class MinStack {
         ms.push(5);
         ms.push(13);
         System.out.println(ms.s);
-        Iterator<MinStack.StackValue> it = ms.iterator();
+        Iterator<StackValue> it = ms.iterator();
         while (it.hasNext()) {
             System.out.println(it.next());
         }
