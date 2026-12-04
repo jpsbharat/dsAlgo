@@ -3,8 +3,11 @@ package lld.scheduler;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
- * A request that has been dispatched and is being processed. It keeps occupying one of the
- * service's capacity slots until {@link #complete()} (or {@link #close()}) is called.
+ * A request that has been dispatched and is being processed. Created by scheduler
+ * implementations; callers only use {@link #request()}, {@link #lane()} and {@link #complete()}.
+ *
+ * <p>It keeps occupying one of the service's capacity slots until {@link #complete()} (or
+ * {@link #close()}) is called.
  *
  * <pre>{@code
  * try (InFlightRequest task = scheduler.take()) {
@@ -19,15 +22,11 @@ public final class InFlightRequest implements AutoCloseable {
     private final Runnable releaseSlot;
     private final AtomicBoolean completed = new AtomicBoolean();
 
-    /**
-     * Created by a scheduler when it dispatches a request.
-     *
-     * @param releaseSlot frees the request's capacity slot; invoked at most once
-     */
+    /** For scheduler implementations: {@code releaseSlot} runs once, on the first completion. */
     public InFlightRequest(Request request, Lane lane, Runnable releaseSlot) {
-        this.request = java.util.Objects.requireNonNull(request, "request");
-        this.lane = java.util.Objects.requireNonNull(lane, "lane");
-        this.releaseSlot = java.util.Objects.requireNonNull(releaseSlot, "releaseSlot");
+        this.request = request;
+        this.lane = lane;
+        this.releaseSlot = releaseSlot;
     }
 
     public Request request() {

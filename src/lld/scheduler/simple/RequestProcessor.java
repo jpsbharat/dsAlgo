@@ -1,10 +1,9 @@
 package lld.scheduler.simple;
 
-import lld.scheduler.InFlightRequest;
-import lld.scheduler.Request;
-
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicLong;
+
+import lld.scheduler.InFlightRequest;
 
 /**
  * Single worker thread that takes requests from a {@link RequestScheduler} and runs them in

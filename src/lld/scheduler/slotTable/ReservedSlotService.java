@@ -1,17 +1,17 @@
 package lld.scheduler.slotTable;
 
+import java.time.Clock;
+import java.util.EnumMap;
+import java.util.Map;
+import java.util.concurrent.atomic.AtomicLong;
+import java.util.concurrent.locks.LockSupport;
+
 import lld.scheduler.DropListener;
 import lld.scheduler.ExpiredTaskCleaner;
 import lld.scheduler.InFlightRequest;
 import lld.scheduler.Lane;
 import lld.scheduler.Request;
 import lld.scheduler.SubmitResult;
-
-import java.time.Clock;
-import java.util.EnumMap;
-import java.util.Map;
-import java.util.concurrent.atomic.AtomicLong;
-import java.util.concurrent.locks.LockSupport;
 
 /**
  * {@link ReservedSlotScheduler} plus <b>one dedicated consumer thread per lane</b> and the

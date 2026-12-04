@@ -1,13 +1,10 @@
 /**
- * Design 2: a pre-allocated slot table with reserved slots per lane and one consumer per lane.
+ * Design 2: pre-allocated slot table, one worker per lane.
  *
- * <ul>
- *   <li>{@link lld.scheduler.slotTable.ReservedSlotScheduler}: lock-free slot table
- *       ({@code FREE -> WRITING -> WAITING -> CLAIMED -> FREE}, generation-stamped CAS).
- *       Ring-buffer-style cells without the FIFO cursors.</li>
- *   <li>{@link lld.scheduler.slotTable.ReservedSlotConfig}: slots per lane, urgency window,
- *       clearing interval, optional work stealing.</li>
- *   <li>{@link lld.scheduler.slotTable.ReservedSlotService}: one worker thread per lane + clearing agent.</li>
- * </ul>
+ * <p>{@link lld.scheduler.slotTable.ReservedSlotScheduler} keeps a fixed table of pre-allocated
+ * slots per lane ({@link lld.scheduler.slotTable.ReservedSlotConfig}, default 3/3/2/2). Each slot
+ * has a lock-free state machine: ring-buffer-style cells without the FIFO cursors.
+ * {@link lld.scheduler.slotTable.ReservedSlotService} runs one dedicated worker per lane plus the
+ * {@link lld.scheduler.ExpiredTaskCleaner}, so no lane can starve another by construction.
  */
 package lld.scheduler.slotTable;

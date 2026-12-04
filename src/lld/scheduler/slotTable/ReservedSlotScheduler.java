@@ -1,12 +1,5 @@
 package lld.scheduler.slotTable;
 
-import lld.scheduler.DropListener;
-import lld.scheduler.DropReason;
-import lld.scheduler.InFlightRequest;
-import lld.scheduler.Lane;
-import lld.scheduler.Request;
-import lld.scheduler.SubmitResult;
-
 import java.time.Clock;
 import java.util.ArrayList;
 import java.util.EnumMap;
@@ -16,6 +9,13 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.function.Consumer;
+
+import lld.scheduler.DropListener;
+import lld.scheduler.DropReason;
+import lld.scheduler.InFlightRequest;
+import lld.scheduler.Lane;
+import lld.scheduler.Request;
+import lld.scheduler.SubmitResult;
 
 /**
  * Lock-free scheduler built on <b>pre-allocated reserved slots per lane</b>: the

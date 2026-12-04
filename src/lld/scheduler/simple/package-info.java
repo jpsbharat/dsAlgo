@@ -1,14 +1,11 @@
 /**
- * Design 1: a single worker dispatching from a lock-protected scheduler in a global order.
+ * Design 1: one worker, global ordering.
  *
- * <ul>
- *   <li>{@link lld.scheduler.simple.RequestScheduler}: admission (reserved slots per lane plus
- *       a shared pool) and dispatch (urgent first with a burst limit, then priority with
- *       aging).</li>
- *   <li>{@link lld.scheduler.simple.SchedulerConfig}: capacity, urgency window, reservations,
- *       burst limit, aging step, clearing interval.</li>
- *   <li>{@link lld.scheduler.simple.RequestProcessor}: the single worker thread.</li>
- *   <li>{@link lld.scheduler.simple.RequestService}: scheduler + worker + clearing agent.</li>
- * </ul>
+ * <p>{@link lld.scheduler.simple.RequestScheduler} keeps waiting requests behind a single lock.
+ * Each lane has reserved slots plus a shared pool ({@link lld.scheduler.simple.SchedulerConfig}).
+ * One worker ({@link lld.scheduler.simple.RequestProcessor}) runs requests one at a time: urgent
+ * first (with a burst limit), then priority (with aging).
+ * {@link lld.scheduler.simple.RequestService} wires the scheduler, the worker and the
+ * {@link lld.scheduler.ExpiredTaskCleaner} together.
  */
 package lld.scheduler.simple;

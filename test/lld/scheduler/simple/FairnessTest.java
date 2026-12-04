@@ -1,12 +1,5 @@
 package lld.scheduler.simple;
 
-import lld.scheduler.DropListener;
-import lld.scheduler.InFlightRequest;
-import lld.scheduler.Lane;
-import lld.scheduler.MutableClock;
-import lld.scheduler.Priority;
-import lld.scheduler.SubmitResult;
-
 import static lld.scheduler.DropReason.OUT_OF_CAPACITY;
 import static lld.scheduler.Priority.HIGH;
 import static lld.scheduler.Priority.LOW;
@@ -15,11 +8,17 @@ import static lld.scheduler.Request.NO_DEADLINE;
 import static lld.scheduler.TestSupport.T0;
 import static lld.scheduler.TestSupport.req;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import lld.scheduler.DropListener;
+import lld.scheduler.InFlightRequest;
+import lld.scheduler.Lane;
+import lld.scheduler.MutableClock;
+import lld.scheduler.Priority;
+import lld.scheduler.SubmitResult;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;

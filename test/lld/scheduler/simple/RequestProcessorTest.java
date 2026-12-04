@@ -1,11 +1,5 @@
 package lld.scheduler.simple;
 
-import lld.scheduler.DropListener;
-import lld.scheduler.MutableClock;
-import lld.scheduler.Priority;
-import lld.scheduler.Request;
-import lld.scheduler.SubmitResult;
-
 import static lld.scheduler.DropReason.OUT_OF_CAPACITY;
 import static lld.scheduler.Priority.HIGH;
 import static lld.scheduler.Priority.LOW;
@@ -22,6 +16,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
+
+import lld.scheduler.DropListener;
+import lld.scheduler.MutableClock;
+import lld.scheduler.Priority;
+import lld.scheduler.Request;
+import lld.scheduler.SubmitResult;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Timeout;

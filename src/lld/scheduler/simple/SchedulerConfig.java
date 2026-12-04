@@ -1,11 +1,12 @@
 package lld.scheduler.simple;
 
-import lld.scheduler.Lane;
-
 import java.util.Collections;
 import java.util.EnumMap;
 import java.util.Map;
 import java.util.Objects;
+
+import lld.scheduler.ExpiredTaskCleaner;
+import lld.scheduler.Lane;
 
 /**
  * Tuning knobs for {@link RequestScheduler}. {@link #defaults()} gives the values described below;
@@ -20,7 +21,7 @@ import java.util.Objects;
  *                               After that, one non-urgent request goes. Default 3.
  * @param agingStepMillis        a waiting non-urgent request moves up one priority level per step
  *                               waited (LOW reaches HIGH level after 2 steps). Default 200.
- * @param clearingIntervalMillis how often the {@link lld.scheduler.ExpiredTaskCleaner} clears expired tasks. Default 10.
+ * @param clearingIntervalMillis how often the {@link ExpiredTaskCleaner} clears expired tasks. Default 10.
  */
 public record SchedulerConfig(
         int capacity,

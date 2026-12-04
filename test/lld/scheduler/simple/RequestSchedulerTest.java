@@ -1,13 +1,5 @@
 package lld.scheduler.simple;
 
-import lld.scheduler.DropListener;
-import lld.scheduler.InFlightRequest;
-import lld.scheduler.Lane;
-import lld.scheduler.MutableClock;
-import lld.scheduler.Priority;
-import lld.scheduler.Request;
-import lld.scheduler.SubmitResult;
-
 import static lld.scheduler.DropReason.DEADLINE_EXPIRED;
 import static lld.scheduler.DropReason.OUT_OF_CAPACITY;
 import static lld.scheduler.Priority.HIGH;
@@ -33,6 +25,14 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
+
+import lld.scheduler.DropListener;
+import lld.scheduler.InFlightRequest;
+import lld.scheduler.Lane;
+import lld.scheduler.MutableClock;
+import lld.scheduler.Priority;
+import lld.scheduler.Request;
+import lld.scheduler.SubmitResult;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
