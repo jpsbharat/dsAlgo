@@ -2,8 +2,9 @@ package lld.scheduler;
 
 /**
  * Admission lane a request is assigned to when it is submitted. Each lane has its own reserved
- * share of the service's capacity, so no lane can take every slot. See
- * {@link lld.scheduler.simple.SchedulerConfig} and {@link lld.scheduler.slotTable.ReservedSlotConfig}.
+ * share of the service's capacity, so no lane can take every slot. How slots are reserved is up
+ * to the design: see {@link lld.scheduler.simple.SchedulerConfig} and
+ * {@link lld.scheduler.slotTable.ReservedSlotConfig}.
  *
  * <p>A request is admitted to {@link #URGENT} if its remaining time
  * ({@code deadlineTimeMillis - currentTimeMillis}) is within the urgency window on arrival.
@@ -16,6 +17,7 @@ public enum Lane {
     MEDIUM,
     LOW;
 
+    /** The lane for a non-urgent request of the given priority. */
     public static Lane of(Priority priority) {
         return switch (priority) {
             case HIGH -> HIGH;

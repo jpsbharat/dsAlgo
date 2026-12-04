@@ -1,5 +1,11 @@
 package lld.scheduler.slotTable;
 
+import lld.scheduler.InFlightRequest;
+import lld.scheduler.Lane;
+import lld.scheduler.MutableClock;
+import lld.scheduler.Priority;
+import lld.scheduler.SubmitResult;
+
 import static lld.scheduler.DropReason.DEADLINE_EXPIRED;
 import static lld.scheduler.DropReason.OUT_OF_CAPACITY;
 import static lld.scheduler.Priority.HIGH;
@@ -18,12 +24,6 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-
-import lld.scheduler.InFlightRequest;
-import lld.scheduler.Lane;
-import lld.scheduler.MutableClock;
-import lld.scheduler.Priority;
-import lld.scheduler.SubmitResult;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;

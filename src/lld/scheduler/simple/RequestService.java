@@ -1,11 +1,11 @@
 package lld.scheduler.simple;
 
-import java.time.Clock;
-
 import lld.scheduler.DropListener;
 import lld.scheduler.ExpiredTaskCleaner;
 import lld.scheduler.Request;
 import lld.scheduler.SubmitResult;
+
+import java.time.Clock;
 
 /**
  * Ready-to-use service: a {@link RequestScheduler}, its {@link ExpiredTaskCleaner}, and a

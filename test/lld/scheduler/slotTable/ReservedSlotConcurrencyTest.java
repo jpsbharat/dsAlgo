@@ -1,5 +1,13 @@
 package lld.scheduler.slotTable;
 
+import lld.scheduler.DropReason;
+import lld.scheduler.InFlightRequest;
+import lld.scheduler.Lane;
+import lld.scheduler.MutableClock;
+import lld.scheduler.Priority;
+import lld.scheduler.Request;
+import lld.scheduler.TestSupport;
+
 import static lld.scheduler.Request.NO_DEADLINE;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -14,14 +22,6 @@ import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
-
-import lld.scheduler.DropReason;
-import lld.scheduler.InFlightRequest;
-import lld.scheduler.Lane;
-import lld.scheduler.MutableClock;
-import lld.scheduler.Priority;
-import lld.scheduler.Request;
-import lld.scheduler.TestSupport;
 
 import org.junit.jupiter.api.RepeatedTest;
 import org.junit.jupiter.api.Timeout;

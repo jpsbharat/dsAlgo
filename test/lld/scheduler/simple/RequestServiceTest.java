@@ -1,5 +1,9 @@
 package lld.scheduler.simple;
 
+import lld.scheduler.DropListener;
+import lld.scheduler.Priority;
+import lld.scheduler.Request;
+
 import static lld.scheduler.Request.NO_DEADLINE;
 import static lld.scheduler.TestSupport.awaitTrue;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -15,10 +19,6 @@ import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Supplier;
-
-import lld.scheduler.DropListener;
-import lld.scheduler.Priority;
-import lld.scheduler.Request;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Timeout;

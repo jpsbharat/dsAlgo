@@ -4,7 +4,7 @@ import java.util.Objects;
 import java.util.concurrent.atomic.AtomicLong;
 
 /**
- * A unit of work submitted to a scheduler ({@link lld.scheduler.simple} or {@link lld.scheduler.slotTable}).
+ * A unit of work submitted to a scheduler.
  *
  * @param id                 identifier used for tracing / drop reporting
  * @param priority           priority of the request

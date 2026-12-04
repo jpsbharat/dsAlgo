@@ -1,5 +1,9 @@
 package lld.scheduler.simple;
 
+import lld.scheduler.ExpiredTaskCleaner;
+import lld.scheduler.Lane;
+import lld.scheduler.MutableClock;
+
 import static lld.scheduler.Priority.HIGH;
 import static lld.scheduler.Priority.LOW;
 import static lld.scheduler.Request.NO_DEADLINE;
@@ -14,10 +18,6 @@ import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-import lld.scheduler.ExpiredTaskCleaner;
-import lld.scheduler.Lane;
-import lld.scheduler.MutableClock;
-
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Timeout;
 
@@ -27,6 +27,10 @@ class ExpiredTaskCleanerTest {
     private final MutableClock clock = new MutableClock(T0);
     private final List<String> drops = Collections.synchronizedList(new ArrayList<>());
 
+    private static ExpiredTaskCleaner newCleaner(RequestScheduler scheduler) {
+        return new ExpiredTaskCleaner(scheduler::clearExpired, scheduler.config().clearingIntervalMillis());
+    }
+
     @Test
     void clearsExpiredRequestsWithoutAnyOtherSchedulerActivity() throws Exception {
         RequestScheduler scheduler = new RequestScheduler(SchedulerConfig.defaults(), clock,
@@ -34,7 +38,7 @@ class ExpiredTaskCleanerTest {
         scheduler.submit(req("short", LOW, T0 + 10));
         scheduler.submit(req("keep", HIGH, NO_DEADLINE));
 
-        try (ExpiredTaskCleaner cleaner = new ExpiredTaskCleaner(scheduler::clearExpired, scheduler.config().clearingIntervalMillis())) {
+        try (ExpiredTaskCleaner cleaner = newCleaner(scheduler)) {
             cleaner.start();
             Thread.sleep(50);
             assertTrue(drops.isEmpty(), "nothing has expired yet");
@@ -57,7 +61,7 @@ class ExpiredTaskCleanerTest {
             drops.add(r.id());
         });
 
-        try (ExpiredTaskCleaner cleaner = new ExpiredTaskCleaner(scheduler::clearExpired, scheduler.config().clearingIntervalMillis())) {
+        try (ExpiredTaskCleaner cleaner = newCleaner(scheduler)) {
             cleaner.start();
             scheduler.submit(req("first", LOW, T0 + 10));
             clock.advance(11);

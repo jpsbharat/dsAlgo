@@ -1,5 +1,12 @@
 package lld.scheduler.simple;
 
+import lld.scheduler.DropListener;
+import lld.scheduler.DropReason;
+import lld.scheduler.InFlightRequest;
+import lld.scheduler.Lane;
+import lld.scheduler.Request;
+import lld.scheduler.SubmitResult;
+
 import java.time.Clock;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -13,14 +20,6 @@ import java.util.concurrent.locks.Condition;
 import java.util.concurrent.locks.ReentrantLock;
 import java.util.function.IntSupplier;
 
-import lld.scheduler.DropListener;
-import lld.scheduler.DropReason;
-import lld.scheduler.ExpiredTaskCleaner;
-import lld.scheduler.InFlightRequest;
-import lld.scheduler.Lane;
-import lld.scheduler.Request;
-import lld.scheduler.SubmitResult;
-
 /**
  * Bounded, thread-safe, starvation-free scheduler for HIGH / MEDIUM / LOW requests with deadlines.
  *
@@ -29,7 +28,7 @@ import lld.scheduler.SubmitResult;
  * <h2>Core rules</h2>
  * <ul>
  *   <li><b>Expired</b> ({@code remaining <= -1}): dropped with {@link DropReason#DEADLINE_EXPIRED}
- *       on arrival, or removed while waiting by the {@link ExpiredTaskCleaner} (see
+ *       on arrival, or removed while waiting by the {@link lld.scheduler.ExpiredTaskCleaner} (see
  *       {@link #clearExpired()}). As a safety net between cleaner runs, an expired request is
  *       also never dispatched and never counted against capacity.</li>
  *   <li><b>Urgent</b> ({@code 0 <= remaining <= 100}): taken before non-urgent requests, earliest
@@ -193,7 +192,7 @@ public final class RequestScheduler {
 
     /**
      * Removes every waiting request whose deadline has passed and reports each to the
-     * {@link DropListener}. Called periodically by {@link ExpiredTaskCleaner}.
+     * {@link DropListener}. Called periodically by {@link lld.scheduler.ExpiredTaskCleaner}.
      *
      * @return number of requests removed
      */

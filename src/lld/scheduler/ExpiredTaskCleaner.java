@@ -11,8 +11,9 @@ import java.util.function.IntSupplier;
  * request whose deadline has passed is removed and reported within one interval (default 10 ms),
  * even when no other scheduler activity happens.
  *
- * <p>Works with both designs: pass {@code scheduler::clearExpired} from
- * {@link lld.scheduler.simple.RequestScheduler} or {@link lld.scheduler.slotTable.ReservedSlotScheduler}.
+ * <p>Design-agnostic: give it any "clear expired" action, e.g.
+ * {@link lld.scheduler.simple.RequestScheduler#clearExpired()} or
+ * {@link lld.scheduler.slotTable.ReservedSlotScheduler#clearExpired()}.
  */
 public final class ExpiredTaskCleaner implements AutoCloseable {
 

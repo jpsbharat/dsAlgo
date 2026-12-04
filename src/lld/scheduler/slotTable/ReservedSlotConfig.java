@@ -1,12 +1,11 @@
 package lld.scheduler.slotTable;
 
+import lld.scheduler.Lane;
+
 import java.util.Collections;
 import java.util.EnumMap;
 import java.util.Map;
 import java.util.Objects;
-
-import lld.scheduler.ExpiredTaskCleaner;
-import lld.scheduler.Lane;
 
 /**
  * Configuration for {@link ReservedSlotScheduler} / {@link ReservedSlotService}.
@@ -14,7 +13,7 @@ import lld.scheduler.Lane;
  * @param slotsPerLane           pre-allocated slots per lane. Their sum is the service capacity.
  *                               Default URGENT 3, HIGH 3, MEDIUM 2, LOW 2 = 10.
  * @param urgencyWindowMillis    a request is urgent when {@code 0 <= remaining <= window}. Default 100.
- * @param clearingIntervalMillis how often the {@link ExpiredTaskCleaner} runs. Default 10.
+ * @param clearingIntervalMillis how often the {@link lld.scheduler.ExpiredTaskCleaner} runs. Default 10.
  * @param workStealing           if true, an idle lane worker may run requests from other lanes
  *                               (URGENT first, then HIGH, MEDIUM, LOW). Better throughput, but a
  *                               long stolen request can delay the worker's own lane, so strict
