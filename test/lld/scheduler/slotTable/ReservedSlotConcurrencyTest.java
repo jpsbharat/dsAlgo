@@ -114,7 +114,14 @@ class ReservedSlotConcurrencyTest {
         }));
 
         threads.forEach(Thread::start);
-        Thread.sleep(1_500);
+        // Produce for at least 1.5 s and until there is enough load to be meaningful (capped at 15 s).
+        // A fixed 1.5 s is not enough on a machine with few CPUs: the spinning consumer, cleaner and clock
+        // threads then leave the producers little CPU time.
+        long producingSince = System.nanoTime();
+        while (elapsedMillis(producingSince) < 1_500
+                || (accepted.size() < 2_000 && elapsedMillis(producingSince) < 15_000)) {
+            Thread.sleep(10);
+        }
         producing.set(false);
         Thread.sleep(200);              // let consumers drain what producers left behind
         running.set(false);
@@ -160,5 +167,9 @@ class ReservedSlotConcurrencyTest {
                 "every accepted request accounted for exactly once");
         assertTrue(maxSize.get() <= 10, "size exceeded 10: " + maxSize.get());
         assertEquals(0, scheduler.size(), "all slots free at the end");
+    }
+
+    private static long elapsedMillis(long sinceNanos) {
+        return (System.nanoTime() - sinceNanos) / 1_000_000;
     }
 }
